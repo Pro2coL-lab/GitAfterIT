@@ -44,7 +44,9 @@ Each file attaches itself to `window.*` and also exports through `module.exports
 | `charts.js` | Hand-written SVG bar and line charts |
 | `ui.js` | Escaped HTML templating: every value is escaped unless explicitly marked safe |
 | `sample.js` | Deterministic sample data in JEFIT's exact response shapes |
-| `app.js` | Hash routes `#/`, `#/sessions`, `#/session/<id>`, `#/exercise/<id>`, `#/routine` |
+| `macro.js` | 12-week macrocycle rules: calendar (start snaps to Monday), weekly volume targets, baseline set generator, day caps, the "where to add sets" engine, check-in rules, JSON import/export. The default exercise plan and landmark estimates live here |
+| `macro-view.js` | The `#/macro` page. Saves start date, settings, edited sets and check-ins in this browser's `localStorage`; use Export/Import JSON to move them |
+| `app.js` | Hash routes `#/`, `#/sessions`, `#/session/<id>`, `#/exercise/<id>`, `#/routine`, `#/macro` |
 | `config.js` | Which repo and branch to read; display unit and time zone |
 
 ### 5. Tests (`tools/`)

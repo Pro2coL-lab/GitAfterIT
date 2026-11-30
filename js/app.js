@@ -1,4 +1,4 @@
-// Views and routing. Hash routes: #/  #/sessions  #/session/<local_id>  #/exercise/<id>  #/routine
+// Views and routing. Hash routes: #/  #/sessions  #/session/<local_id>  #/exercise/<id>  #/routine  #/macro (js/macro-view.js)
 (function () {
   const { html, raw, tile } = window.UI;
   const { barChart, lineChart, landmarkChart } = window.Charts;
@@ -453,6 +453,7 @@
     [/^\/session\/(\d+)$/, "sessions", (m) => session(m[1])],
     [/^\/exercise\/([du]_\d+)$/, null, (m, q) => exercise(m[1], q)],
     [/^\/routine$/, "routine", () => routine()],
+    [/^\/macro$/, "macro", () => window.MacroView.view()],
   ];
 
   function render() {
