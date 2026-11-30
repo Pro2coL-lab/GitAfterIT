@@ -95,12 +95,23 @@ test("baseline follows earlier edits: W9 = planned W7, deload = half the planned
   assert.equal(MC.build(s).eff.x[12], 0);
 });
 
-test("engine weeks 7, 10 and 11 add one set per exercise toward the target", () => {
-  const s = fresh({ plan: [exe("lat", "mon", 3, 8, ["sideDelts"])], landmarks: { ...MC.DEFAULT_LANDMARKS, sideDelts: lm(2, 4, 20, 30) } });
+test("engine: week 7 adds what the target needs, weeks 10 and 11 add one set per exercise", () => {
+  const s = fresh({ plan: [exe("lat", "mon", 3, 10, ["sideDelts"])], landmarks: { ...MC.DEFAULT_LANDMARKS, sideDelts: lm(2, 4, 8, 12) } });
   const b = MC.build(s);
-  assert.deepEqual(b.base.lat.slice(5, 13), [3, 3, 4, 2, 4, 5, 6, 3]);
-  assert.equal(b.auto.lat[7], 1);
+  assert.deepEqual(b.base.lat.slice(5, 13), [3, 3, 8, 4, 8, 9, 10, 5]);
+  assert.equal(b.auto.lat[7], 5);
   assert.equal(b.auto.lat[10], 1);
+  assert.equal(b.auto.lat[11], 1);
+  // Week 10's target is 9.5; the one-set step leaves it 0.5 short, and that is flagged rather than hidden.
+  const f10 = b.flags.find((f) => f.week === 10 && f.muscle === "sideDelts");
+  assert.ok(f10 && f10.stepBlocked && f10.short === 0.5);
+});
+
+test("week 7 spreads a multi-set add across exercises", () => {
+  const s = fresh({ plan: [exe("a", "mon", 3, 10, ["sideDelts"]), exe("b", "fri", 3, 10, ["sideDelts"])],
+    landmarks: { ...MC.DEFAULT_LANDMARKS, sideDelts: lm(2, 4, 12, 20) } });
+  const b = MC.build(s);
+  assert.deepEqual([b.eff.a[7], b.eff.b[7]], [6, 6]);
 });
 
 test("default plan: no set cap by default, so volume follows the curve up to each exercise's max", () => {
@@ -118,9 +129,16 @@ test("default plan: no set cap by default, so volume follows the curve up to eac
   const total = (w) => Object.values(b.days(w)).reduce((t, d) => t + d.sets, 0);
   assert.ok(total(3) > total(1) && total(7) > total(5) && total(11) > total(9));
   assert.ok(total(7) > 5 * 21, "week 7 needs more than the old 21-set cap allowed");
-  // Weeks 7 and 9 reach target; only the MRV-1 push meets exercise maxes, and that is flagged, never the day cap.
+  // Every muscle reaches MAV low by week 3 and MAV high by weeks 7 and 9.
+  for (const m of MC.MUSCLES) {
+    for (const w of [3, 5, 7, 9]) assert.ok(b.volumes[w][m.key].effective >= b.targets[m.key][w], `${m.key} week ${w}`);
+  }
+  // Only the MRV-1 push falls short: side delts and abs (two exercises each, at 10 sets) and chest / mid-back
+  // (another set would push front or rear delts past MRV). Flagged, never because of a day cap.
   assert.ok(b.flags.every((f) => [10, 11].includes(f.week)));
-  assert.ok(b.flags.every((f) => f.blocked.every((x) => x.atMax && !x.dayFull)));
+  assert.deepEqual([...new Set(b.flags.map((f) => f.muscle))].sort(), ["abs", "chest", "midBack", "sideDelts"]);
+  assert.ok(b.flags.every((f) => f.blocked.every((x) => !x.dayFull)));
+  for (const e of b.plan) assert.ok(e.max <= 10, e.id);
 });
 
 test("version 1 files: the old 21-set default becomes no limit, a custom cap is kept", () => {
@@ -248,10 +266,10 @@ test("a back ache blocks adds on spine-caution exercises", () => {
 });
 
 test("check-ins shape the generated engine weeks too", () => {
-  const s = fresh({ plan: [exe("lat", "mon", 3, 8, ["sideDelts"])] });
-  assert.equal(MC.build(s).base.lat[10], 5);
+  const s = fresh({ plan: [exe("lat", "mon", 3, 10, ["sideDelts"])], landmarks: { ...MC.DEFAULT_LANDMARKS, sideDelts: lm(2, 4, 6, 12) } });
+  assert.equal(MC.build(s).base.lat[10], 7);
   s.checkins[9] = { sideDelts: { perf: "same", sore: "recovered", joint: "fine" } };
-  assert.equal(MC.build(s).base.lat[10], 4);
+  assert.equal(MC.build(s).base.lat[10], 6);
 });
 
 // ---------- edits ----------

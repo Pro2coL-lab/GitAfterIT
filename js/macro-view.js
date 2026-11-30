@@ -163,11 +163,13 @@
   }
 
   // What to do when adds are blocked: a full day needs a higher set cap, an exercise at its max needs a higher max or another exercise.
-  function limitAdvice(blocked) {
-    const day = blocked.some((b) => b.dayFull), max = blocked.some((b) => b.atMax);
-    const fixes = [day && "raise the day set cap in Settings", max && "raise those exercises' max sets or add another exercise for the muscle"].filter(Boolean);
+  function limitAdvice(blocked, skips = [], notes = true) {
+    const day = blocked.some((b) => b.dayFull), max = !skips.includes("mrv") && blocked.some((b) => b.atMax && b.max < 10);
+    const said = !notes ? [] : [skips.includes("mrv") && "More sets here would push a secondary muscle past its MRV.",
+      skips.includes("step") && "Weeks 10 and 11 add at most one set per exercise."].filter(Boolean);
+    const fixes = [day && "raise the day set cap in Settings", max && "raise those exercises' max sets"].filter(Boolean);
     const first = fixes.length ? fixes.join(", or ") : "";
-    return (first ? first[0].toUpperCase() + first.slice(1) + ", or progress" : "Progress") + " through load or fewer RIR instead.";
+    return [...said, (first ? first[0].toUpperCase() + first.slice(1) + ", or progress" : "Progress") + " through load or fewer RIR instead."].join(" ");
   }
 
   function capFlags(flags) {
@@ -176,7 +178,7 @@
     return html`<div class="callout small mb-s" role="note">
       <strong>⚠ Limits blocked planned adds.</strong>
       <ul>${[...byWeek].map(([w, list]) => html`<li>Week ${w}: ${list.map((f) => `${f.name} ${num(f.short)} below ${num(f.target)}`).join("; ")}.</li>`)}</ul>
-      ${limitAdvice(flags.flatMap((f) => f.blocked || []))}
+      ${limitAdvice(flags.flatMap((f) => f.blocked || []), flags.flatMap((f) => f.skips || []))}
     </div>`;
   }
 
@@ -320,7 +322,7 @@
       if (!row.added) {
         const why = row.skips.map((s) => BLOCK_TEXT[s]).filter(Boolean).join("; ");
         items.push(html`<li><strong>${row.name}</strong> is ${num(row.short)} below target ${num(row.target)}, but nothing can be added${why ? ` (${why})` : ""}.
-          ${limitAdvice(row.capBlocked ? row.blockedExercises || [] : [])}</li>`);
+          ${limitAdvice(row.capBlocked ? row.blockedExercises || [] : [], row.skips || [], false)}</li>`);
       } else {
         items.push(html`<li class="muted">${row.name} would still be ${num(row.short)} below target after these adds (each exercise gets at most one extra set per week${row.capBlocked ? "; some are at a limit" : ""}). Close the rest next week or through load.</li>`);
       }

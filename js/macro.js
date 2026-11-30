@@ -74,44 +74,44 @@
   const ex = (id, day, name, sets, max, primary, secondary, kind, flags = "") =>
     ({ id, day, name, sets, max, primary, secondary, kind, iso: flags.includes("iso"), spine: flags.includes("spine") });
   const DEFAULT_PLAN = [
-    ex("benchPress", "mon", "Barbell Bench Press", 3, 5, ["chest"], ["triceps", "frontDelts"], "free"),
-    ex("inclineDbPress", "mon", "Incline DB Press", 3, 5, ["chest"], ["frontDelts", "triceps"], "free"),
-    ex("seatedOhp", "mon", "Seated DB Overhead Press", 2, 4, ["frontDelts"], ["sideDelts", "triceps"], "free", "spine"),
-    ex("dbLateral", "mon", "DB Lateral Raise", 4, 6, ["sideDelts"], [], "free", "iso"),
-    ex("cableFly", "mon", "Low-to-High Cable Fly", 2, 5, ["chest"], ["frontDelts"], "cable", "iso"),
+    ex("benchPress", "mon", "Barbell Bench Press", 3, 6, ["chest"], ["triceps", "frontDelts"], "free"),
+    ex("inclineDbPress", "mon", "Incline DB Press", 3, 6, ["chest"], ["frontDelts", "triceps"], "free"),
+    ex("seatedOhp", "mon", "Seated DB Overhead Press", 2, 5, ["frontDelts"], ["sideDelts", "triceps"], "free", "spine"),
+    ex("dbLateral", "mon", "DB Lateral Raise", 8, 10, ["sideDelts"], [], "free", "iso"),
+    ex("cableFly", "mon", "Low-to-High Cable Fly", 3, 6, ["chest"], ["frontDelts"], "cable", "iso"),
     ex("ropePushdown", "mon", "Rope Pushdown", 3, 5, ["triceps"], [], "cable", "iso"),
     ex("ohCableExt", "mon", "Overhead Cable Triceps Extension", 2, 4, ["triceps"], [], "cable", "iso"),
 
     ex("pullUp", "tue", "Weighted Pull-Up", 3, 5, ["lats"], ["biceps"], "free"),
-    ex("csRow", "tue", "Chest-Supported Machine Row", 3, 5, ["midBack"], ["lats", "rearDelts", "biceps"], "machine"),
-    ex("latPulldown", "tue", "Lat Pulldown", 3, 5, ["lats"], ["biceps"], "cable"),
-    ex("bbRow", "tue", "Barbell Row", 2, 4, ["midBack"], ["lats", "rearDelts", "biceps", "coreLowerBack"], "free", "spine"),
-    ex("revPecDeck", "tue", "Reverse Pec Deck", 3, 6, ["rearDelts"], ["upperTraps"], "machine", "iso"),
-    ex("bbCurl", "tue", "Barbell Curl", 3, 5, ["biceps"], ["forearms"], "free", "iso"),
+    ex("csRow", "tue", "Chest-Supported Machine Row", 5, 9, ["midBack"], ["lats", "rearDelts", "biceps"], "machine"),
+    ex("latPulldown", "tue", "Lat Pulldown", 3, 6, ["lats"], ["biceps"], "cable"),
+    ex("bbRow", "tue", "Barbell Row", 2, 5, ["midBack"], ["lats", "rearDelts", "biceps", "coreLowerBack"], "free", "spine"),
+    ex("revPecDeck", "tue", "Reverse Pec Deck", 5, 9, ["rearDelts"], ["upperTraps"], "machine", "iso"),
+    ex("bbCurl", "tue", "Barbell Curl", 3, 7, ["biceps"], ["forearms"], "free", "iso"),
     ex("hammerCurl", "tue", "Hammer Curl", 2, 4, ["biceps"], ["forearms"], "free", "iso"),
 
     ex("backSquat", "wed", "Back Squat", 3, 5, ["quads"], ["glutes", "coreLowerBack"], "free", "spine"),
-    ex("rdl", "wed", "Romanian Deadlift", 3, 4, ["hamstrings"], ["glutes", "coreLowerBack"], "free", "spine"),
-    ex("legPress", "wed", "Leg Press", 3, 5, ["quads"], ["glutes"], "machine"),
-    ex("lyingCurl", "wed", "Lying Leg Curl", 3, 5, ["hamstrings"], [], "machine", "iso"),
-    ex("standingCalf", "wed", "Standing Calf Raise", 3, 6, ["calves"], [], "machine", "iso"),
-    ex("cableCrunch", "wed", "Cable Crunch", 3, 6, ["abs"], [], "cable", "iso"),
+    ex("rdl", "wed", "Romanian Deadlift", 3, 6, ["hamstrings"], ["glutes", "coreLowerBack"], "free", "spine"),
+    ex("legPress", "wed", "Leg Press", 3, 6, ["quads"], ["glutes"], "machine"),
+    ex("lyingCurl", "wed", "Lying Leg Curl", 3, 8, ["hamstrings"], [], "machine", "iso"),
+    ex("standingCalf", "wed", "Standing Calf Raise", 6, 10, ["calves"], [], "machine", "iso"),
+    ex("cableCrunch", "wed", "Cable Crunch", 6, 10, ["abs"], [], "cable", "iso"),
 
-    ex("inclineMachine", "fri", "Incline Machine Press", 3, 5, ["chest"], ["frontDelts", "triceps"], "machine"),
-    ex("cableRow", "fri", "Seated Cable Row", 3, 5, ["midBack"], ["lats", "rearDelts", "biceps"], "cable"),
-    ex("cableLateral", "fri", "Cable Lateral Raises", 4, 6, ["sideDelts"], [], "cable", "iso"),
+    ex("inclineMachine", "fri", "Incline Machine Press", 3, 6, ["chest"], ["frontDelts", "triceps"], "machine"),
+    ex("cableRow", "fri", "Seated Cable Row", 5, 9, ["midBack"], ["lats", "rearDelts", "biceps"], "cable"),
+    ex("cableLateral", "fri", "Cable Lateral Raises", 7, 10, ["sideDelts"], [], "cable", "iso"),
     ex("cablePullover", "fri", "Cable Lat Pullover", 2, 4, ["lats"], [], "cable", "iso"),
-    ex("facePull", "fri", "Face Pull", 2, 5, ["rearDelts"], ["upperTraps", "rotatorCuff"], "cable", "iso"),
+    ex("facePull", "fri", "Face Pull", 5, 9, ["rearDelts"], ["upperTraps", "rotatorCuff"], "cable", "iso"),
     ex("inclineCurl", "fri", "Incline DB Curl", 2, 4, ["biceps"], [], "free", "iso"),
     ex("skullCrusher", "fri", "EZ-Bar Skull Crusher", 2, 4, ["triceps"], [], "free", "iso"),
 
-    ex("hackSquat", "sat", "Hack Squat", 3, 5, ["quads"], ["glutes"], "machine"),
+    ex("hackSquat", "sat", "Hack Squat", 3, 6, ["quads"], ["glutes"], "machine"),
     ex("hipThrust", "sat", "Barbell Hip Thrust", 3, 5, ["glutes"], ["hamstrings"], "free"),
     ex("splitSquat", "sat", "Bulgarian Split Squat", 2, 4, ["quads"], ["glutes"], "free"),
-    ex("seatedCurl", "sat", "Seated Leg Curl", 3, 5, ["hamstrings"], [], "machine", "iso"),
+    ex("seatedCurl", "sat", "Seated Leg Curl", 3, 7, ["hamstrings"], [], "machine", "iso"),
     ex("legExt", "sat", "Leg Extension", 2, 5, ["quads"], [], "machine", "iso"),
-    ex("seatedCalf", "sat", "Seated Calf Raise", 3, 6, ["calves"], [], "machine", "iso"),
-    ex("legRaise", "sat", "Hanging Leg Raise", 3, 5, ["abs"], ["hipFlexors"], "free", "iso"),
+    ex("seatedCalf", "sat", "Seated Calf Raise", 6, 10, ["calves"], [], "machine", "iso"),
+    ex("legRaise", "sat", "Hanging Leg Raise", 6, 10, ["abs"], ["hipFlexors"], "free", "iso"),
   ];
 
   // ---------- calendar ----------
@@ -122,6 +122,7 @@
   ];
   // Weeks whose baseline includes adds from the suggestion engine (at most +1 set per exercise per week).
   const AUTO_WEEKS = [7, 10, 11];
+  const W7_ENGINE = 7; // the only engine week without a one-set-per-exercise step
 
   function weekInfo(w) {
     const inMeso = ((w - 1) % 4) + 1;
@@ -319,7 +320,9 @@
           if (reason) skips.add(reason); else ok.push(e);
         }
         if (!ok.length) break;
-        const e = ok.sort(ranker(k, plan, spare))[0];
+        // Primary before secondary, then the exercise with the fewest sets added so far, so a multi-set add spreads out.
+        const rank = ranker(k, plan, spare);
+        const e = ok.sort((a, b) => (roleOf(b, k) - roleOf(a, k)) || ((used.get(a.id) ?? 0) - (used.get(b.id) ?? 0)) || rank(a, b))[0];
         sim[e.id] = n(e) + 1;
         used.set(e.id, (used.get(e.id) ?? 0) + 1);
         const v1 = vol();
@@ -334,8 +337,9 @@
         r.short = r.target - r.after;
         r.skips = [...skips];
         r.capBlocked = skips.has("cap") || skips.has("max");
+        r.stepBlocked = skips.has("step");
         r.blockedExercises = plan.filter((e) => roleOf(e, k) && n(e) > 0 && (n(e) >= e.max || dayFull(caps, daySets(e.day))))
-          .map((e) => ({ name: e.name, day: e.day, atMax: n(e) >= e.max, dayFull: dayFull(caps, daySets(e.day)) }));
+          .map((e) => ({ name: e.name, day: e.day, max: e.max, atMax: n(e) >= e.max, dayFull: dayFull(caps, daySets(e.day)) }));
       }
     }
     return result;
@@ -353,7 +357,8 @@
    * Meso 3: W9 = W7 as planned, W10 and W11 = previous week + engine adds. Deload = max(1, ceil(previous week / 2)),
    * or 0 if the exercise was dropped (0 sets) that week. Each week's baseline uses the previous weeks' planned
    * (override-applied) sets; overrides then replace single cells.
-   * flags: muscles still below target in an engine week because a day cap or exercise max blocked an add.
+   * Week 7 adds as many sets as the MAV-high target needs; weeks 10 and 11 add at most one set per exercise.
+   * flags: muscles still below target in an engine week (day cap, exercise max, the one-set step, MRV of another muscle, or a check-in).
    */
   function build(state) {
     const plan = planOf(state);
@@ -374,10 +379,12 @@
         pre[e.id] = v;
       }
       if (AUTO_WEEKS.includes(w)) {
-        const r = suggest({ plan, week: w, sets: pre, landmarks, caps, checkin: state.checkins[w - 1], prevSets: weekSets(w - 1) });
+        const r = suggest({ plan, week: w, sets: pre, landmarks, caps, checkin: state.checkins[w - 1], prevSets: weekSets(w - 1),
+          stepLimit: w === W7_ENGINE ? Infinity : 1 });
         for (const a of r.adds) { pre[a.exId]++; auto[a.exId][w]++; }
         for (const row of r.rows) {
-          if (row.short && row.capBlocked) flags.push({ week: w, muscle: row.key, name: row.name, short: row.short, target: row.target, blocked: row.blockedExercises });
+          if (row.short) flags.push({ week: w, muscle: row.key, name: row.name, short: row.short,
+            target: row.target, blocked: row.blockedExercises, stepBlocked: !!row.stepBlocked, skips: row.skips });
         }
       }
       for (const e of plan) {
