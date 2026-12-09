@@ -1,6 +1,7 @@
 // Views and routing. Hash routes: #/  #/sessions  #/session/<local_id>  #/exercise/<id>  #/routine  #/macro (js/macro-view.js)
 (function () {
-  const { html, raw, tile } = window.UI;
+  const { html, raw, tile, summary } = window.UI;
+  const S = window.Summary;
   const { barChart, lineChart, landmarkChart } = window.Charts;
   const F = window.Format;
   const M = window.Metrics;
@@ -78,6 +79,7 @@
     return html`
       <h1>Dashboard</h1>
       <p class="sub">Training from JEFIT.</p>
+      ${summary(S.dashboard({ sessions: all, now: now() }))}
       <div class="tiles">
         ${tile("Workouts (30 days)", last30.length)}
         ${tile("Volume (30 days)", F.fmtWeight(vol30, 0), "weight × reps, working sets")}
@@ -277,6 +279,7 @@
     return html`
       <h1>Workout history</h1>
       <p class="sub">${F.plural(sessions.length, "workout")} ${span}.</p>
+      ${summary(S.history({ sessions, all: state.data.sessions, days, now: now() }))}
       <div class="chips mb">
         ${RANGES.map((r) => html`<a class="chip${r === days ? " on" : ""}" href="#/sessions?days=${r}">${r === "all" ? "All" : `${r} days`}</a>`)}
       </div>
@@ -414,6 +417,7 @@
     return html`
       <h1>${r.name}</h1>
       <p class="sub">${r.description || "Your current JEFIT routine."} · ${F.plural(r.days.length, "day")}</p>
+      ${summary(S.routine({ routine: r, sessions: state.data.sessions, now: now() }))}
       <div class="grid2">
         ${r.days.map((d) => html`
           <div class="card">

@@ -40,6 +40,10 @@ main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
 h1 { font-size: 24px; margin: 0 0 4px; }
 h2 { font-size: 17px; margin: 32px 0 12px; }
 .sub { color: var(--muted); margin: 0 0 20px; }
+/* Narrative summary at the top of each page (UI.summary). */
+.card.summary { margin: 0 0 20px; border-left: 3px solid var(--accent); max-width: 75ch; }
+.summary p { margin: 0 0 10px; line-height: 1.6; }
+.summary p:last-child { margin-bottom: 0; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .tile .label { color: var(--muted); font-size: 13px; }

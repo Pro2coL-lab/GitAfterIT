@@ -377,6 +377,7 @@
         <h1>Macrocycle</h1>
         <p class="sub">12 weeks in 3 mesocycles (3 build weeks + 1 deload), progressing each muscle from MEV toward MRV. Renaissance Periodization-style volume.</p>
         <p id="mc-live" class="sr-only" role="status" aria-live="polite"></p>
+        ${window.UI.summary(window.Summary.macro({ MC, state, b, today }))}
         ${header(dates, cur)}
         ${MC.MESOS.map((m) => mesoSection(m, b, dates, cur))}
         ${completeCard(cur, dates)}

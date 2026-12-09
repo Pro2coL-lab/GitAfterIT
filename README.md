@@ -46,6 +46,7 @@ Each file attaches itself to `window.*` and also exports through `module.exports
 | `sample.js` | Deterministic sample data in JEFIT's exact response shapes |
 | `macro.js` | 12-week macrocycle rules: calendar (start snaps to Monday), weekly volume targets, baseline set generator, day caps, the "where to add sets" engine, check-in rules, JSON import/export. The default exercise plan and landmark estimates live here |
 | `macro-view.js` | The `#/macro` page. Saves start date, settings, edited sets and check-ins in this browser's `localStorage`; use Export/Import JSON to move them |
+| `summary.js` | The 2–3 paragraph narrative at the top of Dashboard, History, Routine and Macrocycle, written from your data: frequency and volume trends, muscle volume against the landmarks, patterns, routine coverage, and where you are in the macrocycle |
 | `app.js` | Hash routes `#/`, `#/sessions`, `#/session/<id>`, `#/exercise/<id>`, `#/routine`, `#/macro` |
 | `config.js` | Which repo and branch to read; display unit and time zone |
 

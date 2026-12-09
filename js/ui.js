@@ -26,5 +26,9 @@
   const tile = (label, value, hint) =>
     html`<div class="card tile"><div class="label">${label}</div><div class="value">${value}</div>${hint ? html`<div class="hint">${hint}</div>` : ""}</div>`;
 
-  return { esc, raw, html, tile };
+  /** The narrative card at the top of a page: plain-text paragraphs (escaped), or nothing if there are none. */
+  const summary = (paragraphs) => (paragraphs && paragraphs.length
+    ? html`<section class="card summary" aria-label="Summary">${paragraphs.map((p) => html`<p>${p}</p>`)}</section>` : "");
+
+  return { esc, raw, html, tile, summary };
 });
